@@ -73,7 +73,9 @@ function openTab(event, tabName) {
 (function() {
     const teams = {
         eboard: [
-            { name: "Katrina Bawar", image: "images/team-pics/katrina-bawar.jpg", role: "HackHERS Executive Director" },
+            { name: "Radha Ghate", image: "images/team-pics/radha-ghate.jpeg", role: "HackHERS Director" },
+            { name: "Zeal Shah", image: "images/team-pics/zeal-shah.jpg", role: "HackHERS Director" },
+            /*{ name: "Katrina Bawar", image: "images/team-pics/katrina-bawar.jpg", role: "HackHERS Executive Director" },
             { name: "Divya Israni", image: "images/team-pics/divya-israni.JPG", role: "HackHERS Executive Director" },
             { name: "Sara Deshmukh", image: "images/team-pics/sara-deshmukh.jpeg", role: "Spring '26 President" },
             { name: "Natalie Chow", image: "images/team-pics/natalie-chow.JPG", role: "Fall '25 President"},
@@ -87,6 +89,7 @@ function openTab(event, tabName) {
             { name: "Rani Shah", image: "images/team-pics/rani-shah.jpeg", role: "Outreach Director" },
             { name: "Ranvitha Kandru", image: "images/team-pics/ranvitha-kandru.jpg", role: "Outreach Director" },
             { name: "Zeal Shah", image: "images/team-pics/zeal-shah.jpg", role: "Girls Who Code Director" },
+             */
         ],
         'design committee': [
             { name: "Parinita Chandrashekar", image: "images/team-pics/no-image.jpg", role: ""},
@@ -114,6 +117,33 @@ function openTab(event, tabName) {
         carousel.innerHTML = '';
 
         const teamMembers = teams[currentTab];
+
+        if (currentTab === "eboard") {
+            carousel.innerHTML = `
+                <div class="eboard-layout">
+                    ${teamMembers.map(member => `
+                        <div class="eboard-member">
+                            <div class="member-bubble">
+                                <div class="member-image-wrapper">
+                                    <img src="${member.image}" alt="${member.name}" class="member-image">
+                                </div>
+                            </div>
+
+                            <div class="member-info">
+                                <h3 class="member-name">${member.name}</h3>
+                                <p class="member-role">${member.role}</p>
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+
+            // Hide carousel arrows
+            document.getElementById("prevBtn").style.display = "none";
+            document.getElementById("nextBtn").style.display = "none";
+
+            return;
+        }
 
         const farLeftIndex = (currentIndex - 2 + teamMembers.length) % teamMembers.length;
         const nearLeftIndex = (currentIndex - 1 + teamMembers.length) % teamMembers.length;

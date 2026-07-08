@@ -127,7 +127,7 @@ a, button, i{
 
 #title::before {
   background-image: 
-    url("../images/graphics/hackhers-title.png"), 
+    url("../images/graphics/hackhers2027-title.png"), 
     url("../images/graphics/dragon-overlay.png");
   
   background-size:
@@ -890,6 +890,8 @@ a, button, i{
 }
 
 /* MEET THE TEAM SECTION */
+
+
 #team {
     min-height: 100vh;
     display: flex;
@@ -1191,6 +1193,37 @@ a, button, i{
 .bubble-5 {
     bottom: 20%;
     right: 8%;
+}
+
+
+.eboard-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    margin-top: 60px;
+}
+
+.eboard-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Override carousel bubble size for eboard only */
+.eboard-member .member-bubble {
+    width: 360px !important;
+    height: 360px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.3));
+}
+
+.eboard-member .member-name {
+    font-size: 1.15rem;
+}
+
+.eboard-member .member-role {
+    font-size: 0.9rem;
 }
 
 /* ========================================
@@ -1633,6 +1666,25 @@ a, button, i{
       padding: 0 5px;
       gap: 3px;
   }
+  /* Eboard layout on phones */
+.eboard-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.eboard-member .member-bubble {
+    width: 170px !important;
+    height: 170px !important;
+}
+
+.eboard-member .member-name {
+    font-size: 1.2rem;
+}
+
+.eboard-member .member-role {
+    font-size: 0.9rem;
+}
 
 }
 
@@ -1844,6 +1896,26 @@ a, button, i{
   .team-member.near-right .member-role {
       font-size: 0.85rem;
   }
+
+  /* Eboard layout on phones */
+.eboard-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.eboard-member .member-bubble {
+    width: 170px !important;
+    height: 170px !important;
+}
+
+.eboard-member .member-name {
+    font-size: 1.2rem;
+}
+
+.eboard-member .member-role {
+    font-size: 0.9rem;
+}
 }
 
 /* Larger tablets (ipad pro) and small desktops (max-width: 1300px) */
